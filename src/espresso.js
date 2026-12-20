@@ -275,7 +275,7 @@ export function confirmedFeedback(observation) {
 }
 
 const fields = ['grind','rpm','bag','mill','direction','roast','speed','taste','excluded','text','drinker','millKey','millKind','plannedGrind','plannedRpm','next','result']
-function observation(data) {
+export function observation(data) {
   const result = {}
   for (const key of fields) {
     const value = data?.[key]

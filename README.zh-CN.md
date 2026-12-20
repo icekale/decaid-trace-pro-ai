@@ -1,8 +1,10 @@
 # Trace Pro AI · 调豆助手
 
-[安装与首次使用](#安装与首次使用) · [English](README.md) · [v0.1.0-alpha 预发布说明](https://github.com/icekale/decaid-trace-pro-ai/releases/tag/v0.1.0-alpha)
+[安装与首次使用](#安装与首次使用) · [English](README.md) · [v0.1.0-alpha.2 预发布说明](https://github.com/icekale/decaid-trace-pro-ai/releases/tag/v0.1.0-alpha.2)
 
 **推荐通过 GitHub Branch 安装，后续可在 Decaid 中更新。** 打开 **Skins → 齿轮 → Install skin → GitHub Branch**，在 **Repository** 填 `icekale/decaid-trace-pro-ai`，**Branch** 填 `preview`。更新时点 **Skins → 齿轮 → Check for updates**。
+
+**迁移到统一版**　更新至 v0.1.0-alpha.2，在 **设置 → 界面与读数 → 导出调豆数据** 保存文件或复制 JSON。先关闭独立版的自动清理，安装[统一版 Trace Pro](https://github.com/icekale/decaid-trace-pro/blob/trunk/README.zh-CN.md)，在 **设置 → AI 调豆助手 → 备份与导入** 核对后导入。可保留两个皮肤，直到确认迁移完成。
 
 Trace Pro AI 把磨豆机刻度、转速和口感反馈放在萃取曲线旁。下一杯开始前，可以先看上次满意的那杯用了什么设置，再决定这次要不要调磨。准备和复盘在本机完成，在线问答按需开启。你负责操作磨豆机和咖啡机。
 
@@ -70,8 +72,8 @@ Trace Pro AI 使用独立标识 `trace-pro-ai`，可以和 Trace Pro 同时安�
 ### 更新和从 ZIP 切换
 
 - **已通过 GitHub 安装**　点 **Skins → 齿轮 → Check for updates**。`preview` 跟随最近发布的版本，包括预发布版。开发分支 `trunk` 存放源代码。
-- **已通过 ZIP 安装 AI 版**　切换来源前，在 AI 版 **设置 → 界面与读数 → 收藏与标记** 中点 **备份到 Decaid**。饮用者、磨豆机档案、下杯计划和补记仅存本机，重要内容请另行记录。在 **Active Skin** 下拉列表中找到 **Trace Pro AI · 调豆助手**，点这一项旁的垃圾桶并确认 **Remove**，再按上面的 GitHub Branch 步骤安装。
-- **离线安装**　下载 [Decaid-Trace-Pro-AI.zip](https://github.com/icekale/decaid-trace-pro-ai/releases/download/v0.1.0-alpha/Decaid-Trace-Pro-AI.zip)，保留压缩格式，选择 **Install skin → ZIP file**。本地安装需手动下载新版 ZIP 更新。
+- **已通过 ZIP 安装 AI 版**　切换来源前，在 AI 版 **设置 → 界面与读数 → 收藏与标记** 中点 **备份到 Decaid**。另点 **导出调豆数据** 保存饮用者、磨豆机、计划和补记。在 **Active Skin** 下拉列表中找到 **Trace Pro AI · 调豆助手**，点这一项旁的垃圾桶并确认 **Remove**，再按上面的 GitHub Branch 步骤安装。
+- **离线安装**　下载 [Decaid-Trace-Pro-AI.zip](https://github.com/icekale/decaid-trace-pro-ai/releases/download/v0.1.0-alpha.2/Decaid-Trace-Pro-AI.zip)，保留压缩格式，选择 **Install skin → ZIP file**。本地安装需手动下载新版 ZIP 更新。
 
 ### 首次使用
 
@@ -191,7 +193,7 @@ Trace Pro AI 在前台且机器空闲时才会清理，此后每 24 小时检查
 - **界面与读数**可改语言、外观、布局、读数显隐与顺序、精度、自动专注和自动回看。**曲线显示**可调通道、颜色、线宽、偏差阈值和常用位。**设备连接**可查看设备状态、重新连接，并在加满水后标定满水位。
 - **剩余水量**显示在首页水位旁和 **设置 → 设备连接** 中，适用于配备原厂陶瓷水箱的已识别 DE1 机型，包括 DE1 PRO。皮肤将上报水位加上 5 mm 的进水点修正值，向下取整到毫米，再查 Decent 的 CAD 容积表。例如，48 mm 对应约 1559 mL。超出表格范围时，估算值封顶为约 2058 mL，原始水位仍可用于标定。水箱进度条默认按估算容积显示；标定后按水位高度百分比显示。标定不会改变毫升数，补水提示仍按原始水位判断。Bengle 和未知机型只显示水位。[官方水箱对比](https://decentespresso.com/compare) · [水位修正](https://github.com/decentespresso/de1app/blob/2748bbcd98fb5db5ee3055fece9b9ae3c915fce6/de1plus/de1_comms.tcl#L559-L565) · [容积表](https://github.com/decentespresso/de1app/blob/2748bbcd98fb5db5ee3055fece9b9ae3c915fce6/de1plus/vars.tcl#L4285-L4367)
 
-Decaid 保存曲线、豆子、批次、磨豆机和萃取记录。本机以皮肤 ID `trace-pro-ai` 保存显示偏好、常用位、收藏、最近使用和最佳标记。换平板或更换浏览器前，在 **设置 → 界面与读数 → 收藏与标记** 点 **备份到 Decaid**。连接同一个 Decaid 后，点 **从 Decaid 恢复** 即可取回常用位、收藏、最近使用和最佳标记。备份会覆盖上次备份。本机没有常用曲线、收藏或最佳标记时，即使已有最近使用记录，也会再次要求确认。新版备份还包含界面偏好、配色、提示音、水位标定和参考曲线。换设备后请核对水位标定，并只在选定的设备上重新开启自动扣库存。饮用者、调豆计划、磨豆机档案和逐杯补记仅保存在本机。
+Decaid 保存曲线、豆子、批次、磨豆机和萃取记录。本机以皮肤 ID `trace-pro-ai` 保存显示偏好、常用位、收藏、最近使用和最佳标记。换平板或更换浏览器前，在 **设置 → 界面与读数 → 收藏与标记** 点 **备份到 Decaid**。连接同一个 Decaid 后，点 **从 Decaid 恢复** 即可取回常用位、收藏、最近使用和最佳标记。备份会覆盖上次备份。本机没有常用曲线、收藏或最佳标记时，即使已有最近使用记录，也会再次要求确认。新版备份还包含界面偏好、配色、提示音、水位标定和参考曲线。换设备后请核对水位标定，并只在选定的设备上重新开启自动扣库存。饮用者、调豆计划、磨豆机档案和逐杯补记可通过 **导出调豆数据** 单独备份。
 
 ## 设备操作与停机
 
