@@ -1,0 +1,69 @@
+name: Sync Decaid install branch
+
+on:
+  release:
+    types: [published, released]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: trace-pro-install-branch
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    if: github.event_name == 'workflow_dispatch' || !github.event.release.prerelease
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+          path: install
+
+      - name: Verify the latest stable release and publish its files
+        shell: bash
+        working-directory: install
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          work=$(mktemp -d "$RUNNER_TEMP/trace-pro.XXXXXXXX")
+          archive="$work/Decaid-Trace-Pro-AI.zip"
+          skin="$work/skin"
+          release="repos/$GITHUB_REPOSITORY/releases/latest"
+          for delay in 0 5 15 30 60; do
+            sleep "$delay"
+            gh api "$release" > "$work/release.json"
+            if jq -e '.assets[] | select(.name == "Decaid-Trace-Pro-AI.zip" and .state == "uploaded" and .digest)' \
+              "$work/release.json" > "$work/asset.json"; then
+              break
+            fi
+          done
+          if [[ ! -s "$work/asset.json" ]]; then
+            echo '::error::Latest release is missing Decaid-Trace-Pro-AI.zip or its digest.'
+            exit 1
+          fi
+          tag=$(jq -er '.tag_name' "$work/release.json")
+          url=$(jq -er '.browser_download_url' "$work/asset.json")
+          digest=$(jq -er '.digest | select(startswith("sha256:"))' "$work/asset.json")
+          curl --fail --silent --show-error --location --retry 3 --proto '=https' -o "$archive" "$url"
+          echo "${digest#sha256:}  $archive" | sha256sum --check
+          unzip -qo "$archive" -d "$skin"
+          test -s "$skin/index.html"
+          test -s "$skin/app.js"
+          jq -e --arg version "${tag#v}" '.id == "trace-pro-ai" and .version == $version' "$skin/skin-manifest.json"
+
+          rsync -rc --delete --exclude='.git' "$skin/" ./
+          git add --all
+          if git diff --cached --quiet; then
+            echo "main already matches $tag"
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m "Publish Trace Pro AI $tag for Decaid GitHub Branch installs" \
+            -m "Release ZIP SHA-256 ${digest#sha256:}"
+          git push origin HEAD:refs/heads/main

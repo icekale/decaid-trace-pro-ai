@@ -1,0 +1,19 @@
+name: Verify Trace Pro AI
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci --ignore-scripts
+      - run: npm test
+      - name: Verify release ZIP
+        run: |
+          node build.mjs "$RUNNER_TEMP/build"
+          unzip -tq "$RUNNER_TEMP/build/Decaid-Trace-Pro-AI.zip"
+          cmp downloads/Decaid-Trace-Pro-AI.zip "$RUNNER_TEMP/build/Decaid-Trace-Pro-AI.zip"

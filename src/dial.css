@@ -1,0 +1,54 @@
+#workbar #dialIn { color:var(--pressure); background:var(--active); font-weight:620; max-width:min(42vw,24em); overflow:hidden; text-overflow:ellipsis }
+#dayShelf #workbar #dialIn { color:var(--rice); background:#0c352da8; border-color:#bde5da80 }
+#sheet[data-type=dial] { width:min(1020px,96vw) }
+#sheet[data-type=dial] .sheet-head { padding-bottom:6px }
+.dial-workspace { overflow-wrap:anywhere; line-height:1.5 }
+.dial-nav,.dial-context,.dial-legend,.dial-setting { display:flex; align-items:center; flex-wrap:wrap; gap:8px 14px }
+.dial-nav { justify-content:space-between; border-bottom:1px solid var(--line) }
+.dial-nav .form-row { display:flex; flex-wrap:wrap; gap:8px; align-items:center; color:var(--soft); font-size:13px }
+.dial-nav .entry { min-width:0; width:auto; max-width:180px }
+.dial-context { padding:14px 0; justify-content:space-between; font-size:14px; color:var(--muted) }
+.dial-context strong { font-size:17px; font-weight:550; color:var(--ink) }
+.dial-layout { display:grid; grid-template-columns:minmax(300px,.83fr) minmax(0,1.35fr); align-items:start; gap:14px }
+.dial-card { border:1px solid var(--line); padding:16px; border-radius:18px; min-width:0 }
+.dial-card:only-child,.dial-layout > :only-child,.dial-card[hidden] + .dial-card { grid-column:1/-1 }
+.dial-card .form-row { grid-template-columns:1fr; gap:4px; padding-block:5px; color:var(--muted); font-size:13px }
+.dial-card .entry { min-width:0; color:var(--ink); font-size:16px; width:100%; background:var(--field); border:1px solid var(--line) }
+.dial-card textarea { min-height:74px; resize:vertical }
+.dial-card > button { display:block; width:100%; margin-top:10px }
+.dial-setting { flex-wrap:nowrap; justify-content:center; gap:6px; margin-top:8px }
+.dial-setting .form-row { min-width:0; display:flex; flex-direction:column-reverse; text-align:center; flex:1 }
+.dial-setting .entry { font-size:clamp(26px,4vw,46px); padding:4px 2px; letter-spacing:-.035em; text-align:center; font-weight:580; color:var(--pressure); background:transparent; border-color:transparent }
+.dial-setting button { padding:8px; min-width:44px; max-width:28%; color:var(--ink); margin-bottom:20px }
+.dial-inputs { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px }
+.dial-total { display:block; margin:9px 0 3px; font-size:clamp(18px,2vw,24px); font-weight:580; letter-spacing:-.025em }
+.dial-advice { margin:15px 0; padding:12px 15px; background:var(--active); border-radius:12px }
+.dial-advice strong { color:var(--pressure); font-size:16px; font-weight:570 }
+#sheetBody .dial-advice p { margin:4px 0 0; color:var(--ink) }
+.dial-evidence canvas { margin-top:14px; touch-action:auto; cursor:auto }
+.dial-legend { font-size:12px; margin-bottom:5px }
+.dial-legend span:before { content:''; display:inline-block; width:15px; margin-right:5px; border-top:2px solid; vertical-align:middle }
+.dial-choices { padding-top:5px }
+.dial-choices button { flex:1; padding-inline:7px }
+.dial-review > small { margin-top:12px }
+.dial-card .dial-list-row { text-align:start; padding:11px 13px; background:var(--quiet); color:var(--ink) }
+.dial-card .dial-list-row[aria-pressed=true] { box-shadow:inset 0 0 0 1.5px var(--pressure); background:var(--active) }
+.dial-delta { display:grid; gap:4px; margin-block:12px; padding-block:10px; border-block:1px solid var(--line) }
+.dial-delta strong { color:var(--ink); font-weight:550; font-variant-numeric:tabular-nums }
+.dial-evidence > small,.dial-card button small { display:block }
+.screen.brewing #workbar #dialIn { display:none }
+.dial-message:empty { display:none }
+@media(max-width:730px){
+  .dial-layout { grid-template-columns:minmax(0,1fr); gap:10px }
+  .dial-card { padding:12px }
+  .dial-review { order:2 }
+  .dial-review + .dial-evidence { order:1 }
+  .dial-choices button { font-size:12px; padding-inline:4px }
+  .dial-nav { display:grid; grid-template-columns:minmax(0,1fr); gap:0 }
+  .dial-nav .filters { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); width:100%; gap:4px }
+  .dial-nav .filters button { font-size:12px; padding-inline:4px }
+  .dial-nav .form-row { padding-top:0; min-width:0 }
+  .dial-nav .entry { max-width:none; flex:1 }
+  .dial-context { padding:9px 0; gap:3px }
+  .dial-setting .entry { font-size:38px }
+}

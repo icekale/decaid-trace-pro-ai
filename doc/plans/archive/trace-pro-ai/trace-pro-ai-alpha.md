@@ -1,0 +1,7 @@
+# Trace Pro AI 0.1.0-alpha
+
+Trace Pro 0.103.3 is the source baseline. The new skin owns its installation, local preferences, grinder profiles, drinkers and observations. Decaid remains authoritative for recipes, measurements, history and inventory. Both skins use the same per-shot stock ledger to prevent a second deduction. The assistant reads measurements and never issues a brew command.
+
+Use the idle toolbar to resume a plan, choose the person and grinder, or open a recent shot. Review a saved shot with its actual pressure, inlet, scale flow, first drop, temperature and control stages. Store intent separately from confirmed settings. A grinder snapshot includes burrs and calibration. Match the same drinker, bean batch or explicit bag, recipe steps, machine and equipment. Prefer an earlier explicit favorite. Treat unknown settings, unreliable weight, interrupted shots and incompatible references conservatively. Include the first matching comparison after the next brew and leave taste evaluation to the drinker.
+
+Use Decaid metadata pages before fetching full curves. Keep idle work bounded, abort on an active shot, stale device or sheet disposal, retain existing manual analysis and support temporary offline demo data. Notes and questions use the system keyboard. Model requests are optional, scoped and user initiated. Check independent packaging, six languages, both themes, cancellation, equipment and audience isolation, storage failure, feedback corrections and replay of exported data outside the distribution.
