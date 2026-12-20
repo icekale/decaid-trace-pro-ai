@@ -4,39 +4,53 @@ on:
   release:
     types: [published, released]
   workflow_dispatch:
+    inputs:
+      include_stable:
+        description: Also sync the latest stable release to main
+        type: boolean
+        default: false
 
 permissions:
   contents: write
 
-concurrency:
-  group: trace-pro-install-branch
-  cancel-in-progress: false
-
 jobs:
   sync:
-    if: github.event_name == 'workflow_dispatch' || !github.event.release.prerelease
+    strategy:
+      fail-fast: false
+      matrix:
+        branch: >-
+          ${{ fromJSON(((github.event_name == 'release' && !github.event.release.prerelease) || inputs.include_stable)
+              && '["preview", "main"]' || '["preview"]') }}
+    concurrency:
+      group: trace-pro-install-${{ matrix.branch }}
+      cancel-in-progress: false
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v6
         with:
-          ref: main
           path: install
 
-      - name: Verify the latest stable release and publish its files
+      - name: Verify and publish the latest release for ${{ matrix.branch }}
         shell: bash
         working-directory: install
         env:
           GH_TOKEN: ${{ github.token }}
+          BRANCH: ${{ matrix.branch }}
         run: |
           set -euo pipefail
           work=$(mktemp -d "$RUNNER_TEMP/trace-pro.XXXXXXXX")
           archive="$work/Decaid-Trace-Pro-AI.zip"
           skin="$work/skin"
-          release="repos/$GITHUB_REPOSITORY/releases/latest"
+          releases="repos/$GITHUB_REPOSITORY/releases"
           for delay in 0 5 15 30 60; do
             sleep "$delay"
-            gh api "$release" > "$work/release.json"
+            if [[ "$BRANCH" == preview ]]; then
+              gh api "$releases?per_page=100" --paginate |
+                jq -se 'add | map(select(.draft == false)) | max_by(.published_at, .id)' > "$work/release.json"
+            else
+              gh api "$releases/latest" > "$work/release.json"
+            fi
             if jq -e '.assets[] | select(.name == "Decaid-Trace-Pro-AI.zip" and .state == "uploaded" and .digest)' \
               "$work/release.json" > "$work/asset.json"; then
               break
@@ -56,14 +70,21 @@ jobs:
           test -s "$skin/app.js"
           jq -e --arg version "${tag#v}" '.id == "trace-pro-ai" and .version == $version' "$skin/skin-manifest.json"
 
+          remote=$(git ls-remote --heads origin "refs/heads/$BRANCH")
+          if [[ -n "$remote" ]]; then
+            git fetch --depth=1 origin "refs/heads/$BRANCH"
+            git switch --detach FETCH_HEAD
+          else
+            git switch --orphan "$BRANCH"
+          fi
           rsync -rc --delete --exclude='.git' "$skin/" ./
           git add --all
           if git diff --cached --quiet; then
-            echo "main already matches $tag"
+            echo "$BRANCH already matches $tag"
             exit 0
           fi
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git commit -m "Publish Trace Pro AI $tag for Decaid GitHub Branch installs" \
             -m "Release ZIP SHA-256 ${digest#sha256:}"
-          git push origin HEAD:refs/heads/main
+          git push origin "HEAD:refs/heads/$BRANCH"

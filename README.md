@@ -1,73 +1,46 @@
 # Trace Pro AI for Decaid
 
-[Install v0.1.0-alpha](downloads/Decaid-Trace-Pro-AI.zip) · [简体中文说明](README.zh-CN.md) · [Installation](#install-and-try-it)
+[Installation](#install-and-try-it) · [简体中文说明](README.zh-CN.md) · [v0.1.0-alpha release notes](https://github.com/icekale/decaid-trace-pro-ai/releases/tag/v0.1.0-alpha)
 
-Trace Pro AI is based on Trace Pro 0.103.3. Its skin ID `trace-pro-ai` allows both skins to be installed together. They share Decaid recipes, shot history, inventory and the per-shot deduction ledger. Each skin stores its own preferences and bookmarks. Trace Pro AI stores drinkers, grinder profiles and observations on this device.
+**Install through GitHub Branch for updates in Decaid.** Open **Skins → gear → Install skin → GitHub Branch**. Set **Repository** to `icekale/decaid-trace-pro-ai` and **Branch** to `preview`. For updates, use **Skins → gear → Check for updates**.
 
-Open **AI dial-in** while idle. Review runs locally. Brewing interrupts history reads in this panel. You initiate model requests and control the machine.
+Trace Pro AI puts your grinder settings and tasting notes beside your espresso curves. Before you grind, check what worked on a favorite shot and decide whether to change the setting. Preparation and review run locally. Online questions are optional. You operate the grinder and machine.
 
-1. In **Personal log**, select yourself, a guest or a named drinker. Add a taste goal. Guest feedback stays with each shot. Give regular visitors individual profiles for automatic taste comparisons. One a day prefers an earlier favorite. Back-to-back shots prioritizes the previous comparable shot. Use a consistent bag label for beans without a batch ID.
-2. Under **Grinder**, record the burrs, zero point, finer direction and step size. Hand grinders hide RPM. Fixed-speed grinders use the saved RPM. Update the calibration marker after zeroing or changing burrs. Old shots retain their settings. Numeric scales support steps, and text settings are also accepted.
-3. In **Prepare**, save the next plan for this drinker, batch or bag, recipe and grinder. Brewing captures the plan. In **Shot review**, confirm actual settings and record taste, flow and the next experiment. The confirmation shortcut uses only the plan captured at the start of that shot. Enter older readings manually or dictate with the system keyboard.
-4. Compare the solid shot trace with the dashed reference. Check total time, estimated first drop, flow time, pressure, inlet, scale flow and sensor temperature in matching stages. Grind trials require compatible equipment, beans, recipe, confirmed readings and feedback. Exclude interrupted, scale-affected or test shots. A difference above both 5 g and 20% of recorded yield between the last net sample and saved yield flags a shot for review.
-5. Open **Analysis center** to filter by profile, roast and batch. The dial-in panel starts with up to 100 metadata entries and loads at most 12 full shots on demand. Use **History → Manage** for cross-page selections. In **Ask the assistant**, choose a service and review the request before sending.
+![Trace Pro AI Prepare shows the grinder and next shot plan beside a favorite shot with timing, taste, pressure, inlet and cup flow.](media/en-ai-prepare.png)
 
-## Brewing layouts
+## Brewing with Trace Pro AI
 
-The following images show shared layouts in earlier Trace Pro versions.
+These screenshots come from the **Trace Pro AI v0.1.0-alpha offline demo**. They show simulated shots and a sample batch. The Daybreak · Lever profile uses the general review. The readings below describe the example shots.
 
-One ZIP includes all four layouts, light and dark themes, and **English, 简体中文, 繁體中文, Español, 日本語 and 한국어**.
+### Before brewing, find the last setting
 
-![One shot in Trace Pro v0.100.0, from Minimal’s twin dials to the filling glass in Classic and the pressure decline in Pro, then back to the final yield and a replay from first drop.](media/trace-pro.gif?v=0.100.0)
+When the machine is idle, tap the green **AI dial-in** button near the top of the default **Pro** layout. The button can show the planned setting. Open it to see **Prepare**, **Shot review**, **Personal log**, **Grinder** and **Analysis center**.
 
-## Minimal
+![The Pro dashboard shows AI dial-in with a grind setting of 4.2 above the planned preinfusion, hold and decline.](media/en-ai-home.png)
 
-The orange dot on the timer marks the estimated first drop. The yield dial counts down the grams left and shows a check mark when the shot reaches its goal.
+1. In **Personal log**, choose a drinker and set a taste goal. **One a day** prefers an earlier favorite. **Back-to-back shots** prioritizes the previous comparable shot. Guest feedback stays with each shot. Create individual profiles for regular visitors. Use a consistent bag label for beans without a batch ID.
+2. Under **Grinder**, save each grinder’s burrs, zero point, finer direction and step size. If 4.2 to 4.1 is one step finer, select **Lower number** and set the step to 0.1. Hand grinders hide RPM and fixed-speed grinders use the saved RPM. Update the profile after changing burrs or recalibrating. Earlier shots retain their settings.
+3. In **Prepare**, check the setting and RPM, then tap **Save next shot plan**. Plans are specific to the drinker, batch or bag, recipe steps and grinder. The example shot at 4.2 and 900 rpm was marked **Loved it, repeat** and **Just right**, so the assistant suggests repeating it.
 
-On landscape tablets, tap a milestone in the bottom bar to review the shot at that point. If a stop alert appears, it takes priority in the bar. Tap **Back to live** during a shot to get back to the dials.
+### During the shot, watch pressure and both flow traces
 
-<details>
-<summary>See the readings at 15.5 seconds</summary>
+When brewing starts, Trace Pro AI captures the plan, hides the dial-in button and interrupts history reads in the panel. On the Pro chart, **solid lines show measurements and dashed lines show recipe targets**. Check which variable the current stage controls, then see how the other responds.
 
-![Minimal at 15.5 seconds. The left dial marks first drop at 4.3 seconds and the right shows 19.0 g in the cup with 17.0 g left.](media/en-minimal-live.png)
+![Trace Pro AI at 17.8 seconds in the pressure hold. Pressure is 8.90 bar against a 9 bar target. Stop shot stays visible.](media/en-ai-brew.png)
 
-After **15.5 s**, the shot is **17.0 g** short of its **36 g** goal. The traces below show pressure holding near **9 bar** and cup flow steady at **1.65 g/s**.
+During this hold, pressure reads **8.90 bar** against a **9 bar** target. Blue shows machine inlet flow at **1.72 mL/s**. Orange shows scale-derived cup flow at **1.65 g/s**. If a shot finishes early, use the timing strip to check whether the first drop arrived sooner or the time after it was shorter.
 
-</details>
+### After brewing, compare with a favorite
 
-## Classic and Pro
+Once Decaid saves the shot, open **AI dial-in → Shot review**. Confirm the actual grind setting, RPM, roast level, taste and flow. If a plan was captured at the start, tap **I used** to fill in those settings. Check them before tapping **Save local notes**. You can add details to older shots and exclude interruptions, scale issues and test shots.
 
-| Classic · Watch the pour | Pro · Check the pressure hold |
-| --- | --- |
-| ![Classic in light mode. The glass is 71% of the way to the target, with a dashed line above the crema.](media/en-classic-light.png) | ![Pro in dark mode. The highlighted hold stage shows 9.05 bar against a 9 bar target, 12 seconds into a 15-second stage.](media/en-pro-live.png) |
-| Tap the glass to enlarge it. Scrub the chart after brewing to see the fill level at any point. | Compare the solid trace with the dashed target. Drag a handle up or down to adjust pressure or flow, and sideways to change the stage duration. |
+![Shot review shows grinder settings and feedback beside the comparison with a favorite shot, including timing and measurements from matching stages.](media/en-ai-review.png)
 
-In **Pro**, tap the four corners in the header to hide the toolbar and stage cards and enlarge the chart. During a shot, live weight, the target, stop alerts and **Stop** stay visible. Tap again or press Esc to restore the layout.
+Here **solid lines show this shot and dashed lines show the reference**. This shot took **25.86 seconds**, **0.14 seconds** less than the favorite. Average cup flow matched over the compared part of the hold. Both shots were marked for repetition, so the assistant suggests keeping the same setting and RPM. Grind adjustments take account of the beans, equipment, recipe, actual settings, stage measurements and feedback.
 
-The animation and screenshots use the **Daybreak · Lever** profile in the v0.100.0 offline demo. To choose **Pro**, **Classic**, **Minimal** or **Daybreak**, tap the current layout name on the dashboard or open **Settings → Display → Home layout** and select a preview.
+Open **Analysis center** to filter by profile, roast or batch. The dial-in panel starts with up to 100 summaries and loads up to 12 complete records on demand. Use **History → Manage → Analyze selection** for shots across pages.
 
-<details>
-<summary>Minimal on a phone · Portrait and landscape</summary>
-
-<table>
-<tr>
-<td width="26%"><img src="media/en-minimal-phone.png" alt="Portrait view with the timer beside pressure and the yield dial beside cup flow"></td>
-<td width="74%"><img src="media/en-minimal-landscape.png" alt="Landscape view with both dials, stacked pressure and cup flow traces, and the red Stop shot button"></td>
-</tr>
-</table>
-
-Tall phones pair each dial with its trace. Rotate the phone to see the dials side by side. **Stop shot** stays within reach in either orientation.
-
-</details>
-
-<details>
-<summary>After the shot · Check the yield and replay peak pressure</summary>
-
-![The finished shot took 25.8 seconds. The saved yield of 36.1 g reached the goal.](media/en-minimal-dark.png)
-
-With **Replay after brewing** enabled, the dials keep the final readings. The check mark shows that the shot reached its goal. Set a dose to see the brew ratio. Tap **Peak 7.1s** to open the full trace at peak pressure, then **Exit replay** to return to the dials.
-
-</details>
+![Analysis center shows a bar for each shot split into time to first drop and flow time, with grinder settings and feedback.](media/en-ai-analysis.png)
 
 ## Install and try it
 
@@ -79,9 +52,26 @@ Scroll down to the grid and tap the palette icon labeled **Skins** to open **Web
 
 <img src="media/install-dashboard.png" width="625" alt="Decaid dashboard with the Skins palette icon at the left of the second row in this layout">
 
-### 2. Install Trace Pro AI
+### 2. Install through GitHub Branch (recommended)
 
-Copy [Decaid-Trace-Pro-AI.zip](downloads/Decaid-Trace-Pro-AI.zip) to the tablet. Keep it zipped. Open the gear menu, choose **Install skin → ZIP file** and select the file. Choose **Trace Pro AI · 调豆助手** under **Active Skin**. Install a newer ZIP the same way to update.
+In **Web Interface**, tap the gear in the top right and choose **Install skin → GitHub Branch**. Decaid’s **GitHub Release** dialog looks up stable releases by default. For the preview, enter these values.
+
+| Field | Value |
+| --- | --- |
+| Repository | `icekale/decaid-trace-pro-ai` |
+| Branch | `preview` |
+
+<img src="media/install-menu.png" width="625" alt="The Decaid gear menu shows GitHub Branch under Install skin and the Check for updates command.">
+
+Change the default branch field from `main` to `preview` and tap **Install**. After **Skin installed from GitHub** appears, choose **Trace Pro AI · 调豆助手** under **Active Skin** and tap **Go to skin**. On Linux the button reads **Open in Browser**.
+
+The independent skin ID `trace-pro-ai` allows Trace Pro AI and Trace Pro to be installed together. They share Decaid recipes, shot history, inventory and the per-shot deduction ledger. Each skin saves its own preferences and favorites.
+
+### Updates and switching from ZIP
+
+- **GitHub installs** — Open **Skins → gear → Check for updates**. The `preview` branch follows the most recently published version, including prereleases. Development sources live on `trunk`.
+- **Switching an existing AI installation from ZIP** — First use **Settings → Display → Favorites and bookmarks → Back up to Decaid** in Trace Pro AI. Drinker profiles, grinders, plans and local notes stay on the device, so record any important details separately. In **Active Skin**, tap the trash icon beside **Trace Pro AI · 调豆助手**, confirm **Remove**, then follow the GitHub Branch steps above.
+- **Offline installation** — Download [Decaid-Trace-Pro-AI.zip](https://github.com/icekale/decaid-trace-pro-ai/releases/download/v0.1.0-alpha/Decaid-Trace-Pro-AI.zip), keep it zipped and select **Install skin → ZIP file**. To update a local installation, download and install the new ZIP manually.
 
 ### First use
 
@@ -93,7 +83,7 @@ Copy [Decaid-Trace-Pro-AI.zip](downloads/Decaid-Trace-Pro-AI.zip) to the tablet.
 
 **System default**　Traditional Chinese and Cantonese locales use Traditional Chinese. An explicit Simplified Chinese script takes priority. Other Chinese locales use Simplified Chinese. Trace Pro AI recognizes regional variants of Spanish, Japanese and Korean. Other languages use English. Your manual choice is saved on this device.
 
-**Offline demo**　Disconnect the machine in Decaid and select **Settings → About → Enter demo**. Try a profile, pull a simulated shot and open History. Exiting clears the sample data and keeps your display preferences.
+**Offline demo**　Disconnect the machine in Decaid and select **Settings → About → Enter demo**. Add a sample grinder under **AI dial-in → Grinder**, save a plan, pull a simulated shot and open **Shot review**. Exiting clears the sample data and keeps your display preferences.
 
 For a connected machine, pair it and the primary scale in Decaid. While idle, check **Settings → Brew & scale → Gateway mode → Tracking → Save to Decaid**. This setting applies to every installed skin. [Machine controls and stopping](#machine-controls-and-stopping)
 
@@ -101,7 +91,6 @@ For a connected machine, pair it and the primary scale in Decaid. While idle, ch
 
 | Choose a profile | Edit a stage |
 | --- | --- |
-| ![Profiles with filter tabs, previews and peak values](media/en-profiles-dark.png) | ![Dragging the pressure hold node shows changes in pressure and duration](media/en-editor-dark.png) |
 | Tap **Profiles** or the profile name. Search by original name, translated name or author, then select **Load draft**. | Tap a stage. Drag its purple node vertically for pressure or flow, horizontally for duration. Use the stepper buttons for fine adjustments. |
 
 When editing a stage on a phone or tablet, tap **Expand** to hide the readings and give the chart more room. Tap it again to restore the readings. Stop and warnings stay visible during a shot. Hold a purple handle to see the stage, target and duration. As you drag, the numbers in parentheses show how much each value has changed since you started dragging. Where handles overlap, the closest center wins. You can also select the exact stage from its card.
@@ -126,11 +115,19 @@ Local notes live in this browser’s Trace Pro AI site data. Deleting a shot in 
 
 **History → Analysis center** reviews the current page. Use **Manage → Analyze selection** for shots across pages. Filter by profile, roast (including custom batch labels) or batch, select A and B and compare **Pressure, inlet and cup flow**. Align the main stage when both shots have a matching stage type. **Compare with a favorite from this batch** pairs the latest eligible shot (B) with the most recent earlier shot (A) you marked for repetition in local notes. Both shots must be in the filtered set and share a batch and recipe. Returning to the analysis center reuses the summaries and filters. Each comparison checks both records again.
 
+In **AI dial-in → Shot review → Ask the assistant**, try “How did pressure and cup flow during the hold compare with my last favorite?” When a reference is available, choose **Both shot summaries** and tap **Preview request** to see what will be sent.
+
+![Ask the assistant in Shot review with a question, both shot summaries selected, service, protocol, model and Preview request.](media/en-ai-review-chat.png)
+
 **Ask the assistant** offers a local reading and optional API calls to OpenAI, DeepSeek, Claude or a custom relay. Use a CORS-enabled service and temporary Bearer tokens. Keep long-lived keys on your server. For a relay, enter its HTTPS base URL (e.g. `https://relay.example/v1`), protocol and model. **Test connection** sends a fixed phrase. Questions default to text only. Optionally include a summary of one or two shots with measurements and confirmed feedback. Check **Preview request** before **Confirm and send**. Responses are plain text. Machine controls stay with the operator.
 
 The system keyboard handles dictation. Tests and questions may incur charges. Closing the panel, backgrounding the page, losing the connection, switching machines or starting a shot clears temporary tokens and aborts pending requests.
 
 ## Compare two shots
+
+In **Analysis center → Compare shots**, choose **Pressure, inlet and cup flow**. A uses solid lines and B uses dashed lines. These two demo shots used different profiles. At 13 seconds, pressure is 6.09 bar for A and 9.08 bar for B, yet both show 1.65 g/s at the cup. For a grind decision, compare shots with the same recipe, batch and equipment, then check the same stage and your notes.
+
+![Two shots aligned at the start. The cursor at 13 seconds shows pressure, inlet, cup flow, temperature and yield for both.](media/en-ai-combined.png)
 
 Open **History → Filters** to narrow the list by beans, batch, grinder, a profile chosen from your history or rating. Keywords search partial profile names and tasting notes. Select a shot, tap **Compare as A**, then choose B. Align the curves by start or first drop and drag the cursor to read both samples. Gaps and missing values show a dash. Set either shot as a reference to keep it across restarts.
 
@@ -152,11 +149,7 @@ Cleanup permanently deletes expired espresso records, samples, ratings and notes
 
 Drag across the chart to inspect a sample. Open **History**, select an earlier shot and tap **Overlay reference**. Tap **Reference** on the dashboard to see the numbers or remove the overlay.
 
-| Solid lines show this shot. Dots show the reference. | Change = last shot on this screen − selected shot |
-| --- | --- |
-| ![Pressure, inlet flow, cup flow and weight aligned by elapsed time](media/en-overlay-light.png) | ![First drop, peak pressure, average flow, duration, flow time and yield](media/en-comparison-light.png) |
-
-In this example, first drop arrived **0.8 s earlier** and peak pressure rose **2.50 bar**. The last shot also yielded 5.0 g less. Choose **Reuse recipe** in the earlier record to bring its profile, dose, yield and grinder settings into a new draft. If the historical dose or yield is missing, the confirmation lists values carried over from the current workflow. An explicit 0 g still disables weight-based stopping.
+Choose **Reuse recipe** in the earlier record to bring its profile, dose, yield and grinder settings into a new draft. If the historical dose or yield is missing, the confirmation lists values carried over from the current workflow. An explicit 0 g still disables weight-based stopping.
 
 <details>
 <summary>How to read the chart</summary>
@@ -174,6 +167,12 @@ In this example, first drop arrived **0.8 s earlier** and peak pressure rose **2
 
 ## Set up the dashboard
 
+| Pro · Review the trace | Classic · Follow the glass |
+| --- | --- |
+| ![Pro shows the complete curve by stage and the AI dial-in button with feedback.](media/en-ai-pro.png) | ![Classic shows the glass beside the chart, with AI dial-in in the toolbar.](media/en-ai-classic.png) |
+| **Minimal · Track time and yield** | **Daybreak · Record taste** |
+| ![Minimal pairs two dials with pressure and cup flow.](media/en-ai-simple.png) | ![The Daybreak summary shows shot time, flow time, ratio and taste choices.](media/en-ai-daybreak.png) |
+
 Tap the current layout name while idle to open the four previews. The check mark shows your selection. The picker closes when brewing starts. Trace Pro AI remembers your layout on this device independently of the light, dark or system theme. New installations and reset settings use **Pro**. Editing opens the full-width Pro chart. The sun or moon beside **Settings** changes the theme in one tap.
 
 - **Daybreak**. Check the current profile, dose, target yield, brew temperature and maximum time against the sunrise. Tap the numbers to edit the recipe. During a shot, follow the stages, chart, yield gauge and brew ratio. **Replay chart** keeps the live timer, yield and **Stop** available. **Edit next shot** opens a draft you can apply once the machine is idle. With automatic replay enabled, a completed shot shows a summary and **Brew again**. Taste feedback appears once the saved record matches this shot. Choose a response, review your notes and save them in the recap.
@@ -181,11 +180,7 @@ Tap the current layout name while idle to open the four previews. The check mark
 - **Pro**. On wide screens the default layout groups the active pressure or inlet flow reading with its target and deviation. Hiding or reordering readings takes precedence over this grouping. Tap a reading with an eye icon to toggle its trace without hiding the value. Before brewing, the chart labels pressure and inlet flow targets where space allows. During a shot, the strip above the chart and the stage card highlight the same stage. A reading of **4.9 / 5 s** means that 4.9 seconds separate the first and latest samples in a stage with a 5-second limit. In replay the stage times follow the cursor. The crosshair shows measured pressure or inlet flow for the selected sample. When the channel is hidden or the sample is missing, the cursor shows time alone.
 - **Classic**. Before brewing, check the recipe’s maximum time and target yield by the glass and the scale weight in the footer. During a shot, the large digits show elapsed time and net yield. Set a dose to see the brew ratio. The brass arc and percentage track progress toward the dashed line. A check appears at the goal. Turning off stop by weight hides the target markings. The stream and ripples in the crema follow cup flow and stay still with reduced motion enabled. Tap the glass to enlarge it and tap again to shrink it. Tablets keep the chart in view. On phones the glass fills the chart area. Custom colors in **Chart** take precedence over the Classic palette.
 - **Replay**. Drag the chart or tap the first drop, brew, peak or decline time. In Pro on wide screens, these markers sit beside the timer during extraction. In Classic on landscape tablets, look in the toolbar when using a reference shot or the demo. If extraction is still in progress, the **Live** timer and yield keep updating while the chart cursor marks the selected time. Classic shows the cup level and readings at the selected moment. Minimal and the Daybreak summary temporarily open the Pro chart. Tap the selected time again or choose **Exit replay** to return. Switching to Minimal or Daybreak also exits replay.
-- **[Minimal](#minimal)**. At rest, check the scale weight, maximum profile time and target yield. During a shot the timer marks the estimated first drop and flow time, extending its range in one-minute increments. The yield dial shows progress, grams left or over, and a check mark at the goal. After the shot it shows the brew ratio when the recipe includes a dose. With reduced motion enabled, the arcs update directly with each sample. Tall phones pair time with pressure above yield and cup flow. Scroll down for shortcuts on very short landscape screens.
-
-[Compare Classic and Pro during the shot](#classic-and-pro)
-
-[Watch the cup fill at 3× speed, then replay first drop, peak pressure and decline (14 seconds with sound)](https://raw.githubusercontent.com/icekale/decaid-trace-pro/trunk/media/trace-pro-cup.mp4)
+- **Minimal**. At rest, check the scale weight, maximum profile time and target yield. During a shot the timer marks the estimated first drop and flow time, extending its range in one-minute increments. The yield dial shows progress, grams left or over, and a check mark at the goal. After the shot it shows the brew ratio when the recipe includes a dose. With reduced motion enabled, the arcs update directly with each sample. Tall phones pair time with pressure above yield and cup flow. Scroll down for shortcuts on very short landscape screens.
 
 - **Beans** tracks roast batches, roast date, grinder and setting. Select **Use batch** to prepare the next shot. Check remaining doses, reuse a grind setting and see the top-rated shot. The low-stock threshold defaults to 54 g. Use **Adjust stock** for corrections.
 - **Stock deduction** in Trace Pro AI is off by default. When DYE2 manages inventory, Trace Pro AI leaves deductions to DYE2. Otherwise confirm a deduction in the shot details or enable **Settings → Display → Deduct after a shot** on one device. Trace Pro AI uses the saved shot ID and the observed pouring stage, even without a scale. Keep the skin open through saving. Interrupted sessions or missing records can require a manual stock check. If a write is uncertain, check the batch balance. Decaid offers no atomic cross-device stock update.
