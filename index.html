@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="zh-CN" data-base="night">
+<head>
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+ <meta name="theme-color" content="#101215">
+ <meta name="version" content="0.1.0-alpha">
+ <title>Trace Pro AI · 调豆助手 | Decaid</title>
+ <link rel="stylesheet" href="./fonts.css">
+ <link rel="stylesheet" href="./style.css">
+ <link rel="stylesheet" href="./daybreak.css">
+ <link rel="stylesheet" href="./dial.css">
+ <script type="module" src="./app.js"></script>
+</head>
+<body>
+<main>
+ <section id="instrument" data-breakpoints="min-600 max-899 max-599 max-358 max-375 max-760 max-380 max-1040 max-759 max-520 max-349 max-1440 max-419 max-360 min-900" data-theme="night" aria-label="Decaid 萃取面板">
+  <div class="screen" data-status="offline">
+   <div id="daybreak" hidden>
+    <header id="dayHead">
+     <div class="day-brand" aria-label="Trace Pro AI">
+      <svg viewBox="0 0 44 38" aria-hidden="true"><path d="M0 19A22 22 0 0 1 44 19Z M0 22h44v4H0z M3 29h38v3H3z M8 35h28v2H8z"/></svg>
+      <strong>TRACE</strong>PRO AI
+     </div>
+     <span id="dayMachine"></span>
+     <span id="dayLiveTitle"></span>
+     <nav id="dayNav" aria-label="工作台"></nav>
+    </header>
+    <section id="dayIdle">
+     <div class="day-scene">
+      <div class="day-copy">
+       <div class="day-byline"><span id="dayState"></span><span id="dayOrigin"></span></div>
+       <h1 id="dayTitle"></h1>
+       <div id="dayBeans"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19C-3 11 12 -3 19 5C27 13 12 27 5 19Z M5 19C5 12 17 12 19 5"/></svg><span id="dayGrind"></span></div>
+      </div>
+      <div id="dayShelf"></div>
+     </div>
+     <div id="dayBrew">
+      <button id="dayRecipe" aria-label="编辑粉量、目标液重与水温">
+       <span><small>粉量</small><b></b><em>g</em></span>
+       <span><small>目标液重</small><b></b><em>g</em></span>
+       <span><small>设定水温</small><b></b><em>°C</em></span>
+       <span><small>最长时长</small><b></b><em>s</em></span>
+      </button>
+     </div>
+     <div id="dayTools"></div>
+    </section>
+    <section id="dayLive">
+     <div class="day-timing">
+      <div id="dayClock"><small id="dayTimeLabel"></small></div>
+      <div id="dayStages">
+       <div id="dayStageRow"><span id="dayStage"></span><button id="dayReplay">回看曲线</button></div>
+      </div>
+     </div>
+    </section>
+    <section id="dayResult">
+     <div class="day-finished"><strong>萃取完成</strong><span id="daySaved" hidden></span></div>
+     <div><h1 id="dayResultTitle"></h1><div id="dayDetails"></div></div>
+     <div class="day-output">
+      <div><small id="dayMassLabel"></small><b id="dayMass"></b><em>g</em></div>
+      <div><small>液重偏差</small><b id="dayDelta"></b><em>g</em></div>
+     </div>
+     <div class="day-totals">
+      <div><small>萃取时间</small><b id="dayDuration"></b><em>s</em></div>
+      <div><small>出液时长</small><b id="dayOutput"></b><em>s</em></div>
+      <div><small>粉液比</small><b id="dayResultRatio"></b></div>
+     </div>
+     <div id="dayReview"></div>
+    </section>
+    <div id="dayCoffee">
+     <div id="dayFeedback" role="group" aria-label="口感反馈" hidden>
+      <strong>这杯怎么样？</strong>
+      <button aria-haspopup="dialog">满意，想复现</button><button aria-haspopup="dialog">还想调</button><button>稍后再说</button>
+     </div>
+    </div>
+    <div id="dayNotice"></div>
+   </div>
+   <header class="top">
+    <button class="nav-action" id="library" title="曲线库" aria-haspopup="dialog" disabled>
+     <svg class="signature" viewBox="0 0 36 30" aria-hidden="true"><path d="M2 23h4c6 0 4-17 11-17h4c5 0 5 9 13 9"/><path d="M2 29h5c8 0 6-17 11-17h2c4 0 5 9 14 9" opacity=".48"/></svg>
+     曲线库
+    </button>
+    <h1><span id="demoBadge" hidden>演示</span><button class="profile" id="profiles" aria-haspopup="dialog" title="从 Decaid 曲线库选择" disabled>
+     <span id="profileName">Trace Pro AI</span><span id="dayName" hidden></span><span id="daySeal" hidden></span><i>expand_more</i>
+    </button></h1>
+    <button class="chip" id="recipe" aria-label="编辑粉量、目标液重与水温" aria-expanded="false" disabled><span id="planLabel">配方</span><span id="brewText">未读取</span><i>expand_more</i></button>
+    <div class="status-time"><span class="state" id="phaseStatus">连接中</span><time><b data-read="time">—</b> <small>s</small></time></div>
+    <div id="devices">
+     <span id="waterLevel"><span id="waterHeight"></span><strong id="waterVolume"></strong></span>
+     <span id="scaleStatus"><span class="day-only" id="dayScaleMass"></span><span id="scaleName"></span><strong id="battery"></strong></span>
+    </div>
+    <button id="chartFocus" class="round" aria-controls="plot" aria-expanded="false" hidden>
+     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/><path d="M4 9h5V4m6 0v5h5M4 15h5v5m6 0v-5h5"/></svg>
+    </button>
+    <button id="mode" class="round" aria-label="切换亮暗主题"><i>light_mode</i></button>
+    <button class="nav-action" id="settings" title="设置" aria-haspopup="dialog">
+     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 4.1 10 2h4l.5 2.1 2.1 1.2 2.1-.6 2 3.5-1.6 1.6v4.4l1.6 1.6-2 3.5-2.1-.6-2.1 1.2L14 22h-4l-.5-2.1-2.1-1.2-2.1.6-2-3.5 1.6-1.6V9.8L3.3 8.2l2-3.5 2.1.6Z"/><circle cx="12" cy="12" r="3.3"/></svg>设置
+    </button>
+    <button id="home" class="round" aria-label="返回 Decaid 主界面" title="返回 Decaid" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5H5v14h4M8 12h13m-5-5 5 5-5 5"/></svg></button>
+   </header>
+   <div id="shortcuts">
+   <nav id="workbar" aria-label="工作台">
+    <div id="workActions">
+     <button id="dialIn" aria-haspopup="dialog">AI 调豆</button>
+     <button id="layout" aria-haspopup="dialog" title="首页布局">专业</button>
+     <button id="recap" hidden>萃取总结</button><button id="beans">咖啡豆</button><button id="shots">历史</button><button id="ghost" hidden>参考曲线</button>
+     <button id="demo" hidden>离线演示</button>
+    </div>
+   </nav>
+   <nav id="slots" aria-label="常用曲线"></nav>
+   </div>
+   <div class="extraction">
+    <button id="cup" type="button" aria-label="出液进度" aria-pressed="false">
+     <span class="cup-header" hidden><span id="cupPhase"></span><span id="cupStage"></span></span>
+     <span class="cup-gauge"><canvas aria-hidden="true"></canvas></span>
+     <span class="cup-zoom" aria-hidden="true"></span>
+     <span class="cup-data">
+      <span class="cup-progress"><strong id="cupPercent"></strong><span id="cupRatio"></span></span>
+      <span class="cup-reading"><small id="cupTimeLabel"></small><span><strong id="cupTime"></strong> s</span></span>
+      <span class="cup-reading"><small id="cupMassLabel"></small><span><strong id="cupMass"></strong><strong id="cupGoal"></strong> g</span></span>
+     </span>
+    </button>
+    <div class="numbers" aria-label="本杯读数">
+     <div class="kpi pressure"><span class="label">实测压力</span><div class="value"><b data-read="pressure">—</b><small>bar</small></div><small class="control-mode">控压段</small></div>
+     <div class="kpi goal"><span class="label" id="targetName">目标压力</span><div class="value"><b data-read="target">—</b><small id="targetUnit">bar</small></div><small id="controlLimit" hidden></small></div>
+     <div class="kpi deviation"><span class="label" id="differenceName">压力偏差</span><div class="value"><b data-read="difference">—</b><small id="differenceUnit">bar</small></div><small id="deviationState" hidden></small></div>
+     <button class="kpi inlet" data-layer="inlet" aria-pressed="true" title="切换进水流量曲线"><span class="label">进水</span><div class="value"><b data-read="inlet">—</b><small>mL/s</small></div><small class="control-mode">控流段</small></button>
+     <button class="kpi outlet" data-layer="outlet" aria-pressed="true" title="切换杯中流速曲线"><span class="label">杯流</span><div class="value"><b data-read="outlet">—</b><small>g/s</small></div></button>
+     <button class="kpi temperature" data-layer="temperature" aria-pressed="true" title="切换水温曲线"><span class="label">混水实测</span><div class="value"><b data-read="temperature">—</b><small>°C</small></div><small class="temp-details"><span id="mixTarget" hidden></span><span id="tempDelta" hidden></span><span id="recipeTemp" hidden></span></small></button>
+    </div>
+    <div class="chart-shell" id="plot">
+     <div id="bigReadings"></div>
+     <canvas id="chart" role="slider" tabindex="0" aria-label="拖动曲线查看本杯读数" aria-valuemin="0" aria-valuemax="0" aria-valuenow="0"></canvas>
+     <div id="handles"></div>
+     <output id="nodeTip" hidden><span class="stage-name"></span> · <span class="goal-reading"></span> · <span class="duration-reading"></span></output>
+    </div>
+    <div id="milestones"><span id="events"></span> <span id="durations"></span></div>
+    <div class="workflow">
+     <div class="stage-times">
+      <h2 id="stepsTitle">分段调压</h2><span id="phaseHint" hidden></span><span id="contextLine"></span>
+      <button id="draftCount" aria-haspopup="dialog" hidden></button>
+      <button id="enlarge" aria-controls="plot" hidden>放大</button>
+      <button id="compare" hidden></button>
+      <button id="history" hidden></button>
+      <span class="timing" id="planTime"></span>
+     </div>
+     <div class="phases" role="group" aria-label="点选阶段调压" id="phases"></div>
+     <div id="empty" hidden><span>等待读取 Decaid 当前配方</span><button id="reconnect">重新连接</button></div>
+     <section id="editor" aria-label="下一杯草稿" hidden>
+      <div id="fields"></div>
+      <button id="options" class="edit-tab" aria-label="切换分段参数"></button>
+     </section>
+    </div>
+   </div>
+   <section id="process" hidden><h2></h2><strong></strong><span></span></section>
+   <div class="dock">
+    <nav id="tools" aria-label="机器操作">
+     <button data-command="steam">蒸汽</button><button data-command="hotWater">热水</button><button data-command="flush">冲洗</button>
+     <button data-command="tare">秤归零</button><button data-command="sleeping">休眠</button>
+    </nav>
+    <button id="about" aria-label="设备信息与操作说明">说明</button>
+    <footer class="foot">
+     <button data-layer="weight" aria-pressed="true" class="weight" title="切换液重曲线"><span class="label" id="massLabel">液重</span><div class="value"><b data-read="weight">—</b><small>g</small></div></button>
+     <div class="summary">
+      <div class="scale"><div id="weightBar"></div></div>
+      <div class="weight-hint"><span id="remaining">未连接秤</span><span id="yield">目标 —</span><strong class="day-only" id="dayPercent"></strong></div>
+      <div class="day-only day-ratio"><small>粉液比</small><b id="dayRatio"></b></div>
+     </div>
+     <button class="tune" id="tune" aria-label="打开分段调压" disabled><i>tune</i><span>调压</span><span class="day-only">下杯调压</span></button>
+     <div class="editor-controls" hidden>
+      <button id="restore" title="还原参数或全部调整" aria-haspopup="dialog">还原</button><button id="cancel">收起</button><button id="save">应用配方</button>
+     </div>
+     <div class="shot-state" hidden>
+      <button id="returnLive" hidden>仍在萃取 · 返回实时</button>
+      <span id="stopStatus" role="status" hidden></span>
+     </div>
+     <button class="primary" id="action" aria-describedby="stopStatus" disabled><span>连接中</span></button>
+    </footer>
+    <div class="support"><span class="link-state" id="linkState">Decaid</span><span id="hint" role="status"></span><button id="verify" hidden>重新读取</button></div>
+   </div>
+   <dialog id="sheet" aria-labelledby="sheetTitle">
+    <div class="sheet-head"><h2 id="sheetTitle" tabindex="-1" autofocus></h2><button id="close" aria-label="关闭弹窗">×</button></div>
+    <div id="sheetBody"></div>
+    <div class="sheet-foot"><button id="decline">取消</button><button id="confirm">确认</button></div>
+   </dialog>
+  </div>
+ </section>
+</main>
+<dialog id="standby" aria-label="机器已休眠">
+ <button id="showPanel" type="button" aria-label="查看面板" aria-describedby="standbyTime standbyDate" autofocus>
+  <img id="standbyImage" crossorigin="anonymous" alt="" hidden>
+  <time id="standbyTime"></time>
+  <span id="standbyDate"></span>
+ </button>
+</dialog>
+</body>
+</html>
