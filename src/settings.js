@@ -1,3 +1,4 @@
+import { observation } from './espresso.js'
 import { languageNames, t } from './i18n.js'
 import { dyeManagesStock, stockOwner, setStockDevice, compactStock } from './inventory.js'
 import { defaults, layouts } from './preferences.js'
@@ -222,6 +223,35 @@ export function showSettings({ body, append, gateway, edition, preferences, upda
       const collection = group(t('收藏与标记'))
       action(collection,t('备份到 Decaid'),()=>bookmarks(false))
       action(collection,t('从 Decaid 恢复'),()=>bookmarks(true))
+      const output=append('div','',content,'export-preview')
+      action(collection,t('导出调豆数据'),()=>{
+        output.replaceChildren()
+        try {
+          const notes=[]
+          const prefix='trace-pro-ai:shot-note:'
+          for (let i=0;i<localStorage.length;i++) {
+            const key=localStorage.key(i)
+            if (!key?.startsWith(prefix)) continue
+            const {timestamp,values}=JSON.parse(localStorage.getItem(key))
+            notes.push({id:key.slice(prefix.length),timestamp,values:observation(values)})
+          }
+          const memory=JSON.parse(localStorage.getItem('trace-pro-ai:dial:v1') || 'null')
+          const text=JSON.stringify({format:'trace-pro-dial',version:1,source:'trace-pro-ai',memory,notes})
+          const area=append('textarea','',output,'entry dial-backup')
+          area.readOnly=true
+          area.value=text
+          area.setAttribute('aria-label',t('导出调豆数据'))
+          area.onclick=()=>area.select()
+          if (URL.createObjectURL) {
+            const link=append('a',t('保存文件'),output)
+            link.download='trace-pro-ai-dial.json'
+            const url=URL.createObjectURL(new Blob([text],{type:'application/json'}))
+            link.href=url
+            setTimeout(()=>URL.revokeObjectURL(url),120000)
+          }
+          area.select()
+        } catch (error) { append('p',error.message,output,'warning') }
+      },t('备份包含饮用者、磨豆机、下杯计划和本机补记。'))
     }
     const reset = action(group(t('本机偏好')), t('恢复皮肤默认设置'), () => {
       reset.hidden = true

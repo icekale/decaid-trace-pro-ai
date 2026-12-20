@@ -48,6 +48,8 @@ export default {
   "为常客添加饮用者，可单独对照口味。": "Crea un perfil para cada invitado habitual y compara sus preferencias.",
   "库存由另一台设备或另一款皮肤管理。": "Otro dispositivo o interfaz gestiona el inventario.",
   "改由本机扣库存？另一台设备或另一款皮肤将停止自动扣减。": "¿Descontar el café desde este dispositivo? El otro dispositivo o interfaz dejará de hacerlo.",
+  "备份包含饮用者、磨豆机、下杯计划和本机补记。": "Incluye personas, molinos, planes para la próxima extracción y notas locales.",
+  "导出调豆数据": "Exportar datos de ajuste",
   "A 实线 · B 虚线": "A continua · B discontinua",
   "AI 咖啡师": "Barista con IA",
   "浅烘焙": "Tueste claro",

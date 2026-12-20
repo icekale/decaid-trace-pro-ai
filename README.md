@@ -1,8 +1,10 @@
 # Trace Pro AI for Decaid
 
-[Installation](#install-and-try-it) · [简体中文说明](README.zh-CN.md) · [v0.1.0-alpha release notes](https://github.com/icekale/decaid-trace-pro-ai/releases/tag/v0.1.0-alpha)
+[Installation](#install-and-try-it) · [简体中文说明](README.zh-CN.md) · [v0.1.0-alpha.2 release notes](https://github.com/icekale/decaid-trace-pro-ai/releases/tag/v0.1.0-alpha.2)
 
 **Install through GitHub Branch for updates in Decaid.** Open **Skins → gear → Install skin → GitHub Branch**. Set **Repository** to `icekale/decaid-trace-pro-ai` and **Branch** to `preview`. For updates, use **Skins → gear → Check for updates**.
+
+**Moving to unified Trace Pro**　Update to v0.1.0-alpha.2 and choose **Settings → Display → Export dial-in data**. Save the file or copy the JSON. Disable automatic cleanup here, install [unified Trace Pro](https://github.com/icekale/decaid-trace-pro) and review the import under **Settings → AI dial-in assistant → Backup and import**. Both skins can stay installed while you check the results.
 
 Trace Pro AI puts your grinder settings and tasting notes beside your espresso curves. Before you grind, check what worked on a favorite shot and decide whether to change the setting. Preparation and review run locally. Online questions are optional. You operate the grinder and machine.
 
@@ -70,8 +72,8 @@ The independent skin ID `trace-pro-ai` allows Trace Pro AI and Trace Pro to be i
 ### Updates and switching from ZIP
 
 - **GitHub installs** — Open **Skins → gear → Check for updates**. The `preview` branch follows the most recently published version, including prereleases. Development sources live on `trunk`.
-- **Switching an existing AI installation from ZIP** — First use **Settings → Display → Favorites and bookmarks → Back up to Decaid** in Trace Pro AI. Drinker profiles, grinders, plans and local notes stay on the device, so record any important details separately. In **Active Skin**, tap the trash icon beside **Trace Pro AI · 调豆助手**, confirm **Remove**, then follow the GitHub Branch steps above.
-- **Offline installation** — Download [Decaid-Trace-Pro-AI.zip](https://github.com/icekale/decaid-trace-pro-ai/releases/download/v0.1.0-alpha/Decaid-Trace-Pro-AI.zip), keep it zipped and select **Install skin → ZIP file**. To update a local installation, download and install the new ZIP manually.
+- **Switching an existing AI installation from ZIP** — First use **Settings → Display → Favorites and bookmarks → Back up to Decaid** in Trace Pro AI. Use **Export dial-in data** to save drinkers, grinders, plans and local notes separately. In **Active Skin**, tap the trash icon beside **Trace Pro AI · 调豆助手**, confirm **Remove**, then follow the GitHub Branch steps above.
+- **Offline installation** — Download [Decaid-Trace-Pro-AI.zip](https://github.com/icekale/decaid-trace-pro-ai/releases/download/v0.1.0-alpha.2/Decaid-Trace-Pro-AI.zip), keep it zipped and select **Install skin → ZIP file**. To update a local installation, download and install the new ZIP manually.
 
 ### First use
 
@@ -189,7 +191,7 @@ Tap the current layout name while idle to open the four previews. The check mark
 - **Display** controls language, theme, layout, reading visibility and order, precision, focus during shots and automatic replay. **Chart** controls trace visibility, colors, line weight, pressure error and pins. **Devices** shows connections and offers tank-level calibration after a refill.
 - **Water remaining** appears beside the level and in **Settings → Devices** on recognized DE1 models with the stock porcelain tank, including DE1 PRO. Trace Pro AI adds 5 mm to the reported level, rounds down to whole millimeters and looks up the volume in Decent’s CAD table. For example, 48 mm gives ≈1559 mL. Above the table range, the estimate stays at ≈2058 mL and the raw level remains available for calibration. The tank gauge uses estimated volume until you calibrate it, then shows the percentage of full height. Calibration does not change the milliliter estimate. The refill warning uses the raw level. Bengle and unknown models show the level alone. [Tank comparison](https://decentespresso.com/compare) · [Height correction](https://github.com/decentespresso/de1app/blob/2748bbcd98fb5db5ee3055fece9b9ae3c915fce6/de1plus/de1_comms.tcl#L559-L565) · [Volume table](https://github.com/decentespresso/de1app/blob/2748bbcd98fb5db5ee3055fece9b9ae3c915fce6/de1plus/vars.tcl#L4285-L4367)
 
-Decaid stores profiles, beans, batches, grinders and shot records. This device stores display preferences, pins, favorites, recently used profiles and best-shot marks under the skin ID `trace-pro-ai`. Before switching tablets or browsers, choose **Settings → Display → Favorites and bookmarks → Back up to Decaid**. Connect to the same Decaid instance and choose **Restore from Decaid** to recover pins, favorites, recent profiles and best-shot marks. Each backup replaces the previous one. If this device has no pins, favorites or best-shot marks, Trace Pro AI asks again before replacing the backup, even when recent profiles are present. New backups include display preferences, colors, sound, tank calibration and the reference shot. After restoring on another device, check tank calibration and enable automatic deduction only on your chosen device. Drinker profiles, grinder profiles, dial-in plans and local observations stay on this device.
+Decaid stores profiles, beans, batches, grinders and shot records. This device stores display preferences, pins, favorites, recently used profiles and best-shot marks under the skin ID `trace-pro-ai`. Before switching tablets or browsers, choose **Settings → Display → Favorites and bookmarks → Back up to Decaid**. Connect to the same Decaid instance and choose **Restore from Decaid** to recover pins, favorites, recent profiles and best-shot marks. Each backup replaces the previous one. If this device has no pins, favorites or best-shot marks, Trace Pro AI asks again before replacing the backup, even when recent profiles are present. New backups include display preferences, colors, sound, tank calibration and the reference shot. After restoring on another device, check tank calibration and enable automatic deduction only on your chosen device. Use **Export dial-in data** to back up drinkers, grinders, plans and local notes separately.
 
 ## Machine controls and stopping
 

@@ -6968,3 +6968,20 @@ test('dial-in skips cleaning cycles and keeps unnamed guests out of automatic ta
   await advance()
   assert.equal(sheetButton('对比同批满意杯').hidden,true)
 })
+
+test('export includes all dial-in data and leaves machine data and local cleanup rules out',async t=>{
+  const memory={selected:'guest',people:[{id:'self'},{id:'guest',goal:'sweet'}],mills:[]}
+  const values={taste:'repeat',text:'sweet'}
+  const storage={'trace-pro-ai:dial:v1':JSON.stringify(memory),'trace-pro-ai:shot-note:a':JSON.stringify({timestamp:'2026-10-15T12:30:00Z',values}),
+    'trace-pro-ai:history-cleanup':'private','trace-pro-ai:service':'private','trace-pro:shot-note:b':'private'}
+  const {get,writes}=await page(t,{storage})
+  get('#settings').click()
+  const action=[...document.querySelectorAll('.settings-content button')].find(button=>button.textContent.startsWith('导出调豆数据'))
+  action.click()
+  const text=get('.dial-backup').value
+  assert.doesNotMatch(text,/private/)
+  const data=JSON.parse(text)
+  assert.deepEqual(data.memory,memory)
+  assert.deepEqual(data.notes[0].values,values)
+  assert.deepEqual(writes,[])
+})
