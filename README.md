@@ -1,10 +1,22 @@
 # Trace Pro AI for Decaid
 
-[Installation](#install-and-try-it) · [简体中文说明](README.zh-CN.md) · [v0.1.0-alpha.2 release notes](https://github.com/icekale/decaid-trace-pro-ai/releases/tag/v0.1.0-alpha.2)
+> [!IMPORTANT]
+> **Standalone development has ended.** AI dial-in is part of Trace Pro starting with v0.104.0. Use the main repository for new releases, updates and issue reports. This archive retains the original releases and the data export tool.
+>
+> **[Go to Trace Pro](https://github.com/icekale/decaid-trace-pro)** · [Latest release](https://github.com/icekale/decaid-trace-pro/releases/latest) · [简体中文说明](README.zh-CN.md)
 
-**Install through GitHub Branch for updates in Decaid.** Open **Skins → gear → Install skin → GitHub Branch**. Set **Repository** to `icekale/decaid-trace-pro-ai` and **Branch** to `preview`. For updates, use **Skins → gear → Check for updates**.
+## Move to unified Trace Pro
 
-**Moving to unified Trace Pro**　Update to v0.1.0-alpha.2 and choose **Settings → Display → Export dial-in data**. Save the file or copy the JSON. Disable automatic cleanup here, install [unified Trace Pro](https://github.com/icekale/decaid-trace-pro) and review the import under **Settings → AI dial-in assistant → Backup and import**. Both skins can stay installed while you check the results.
+If you installed regular Trace Pro through GitHub, choose **Skins → gear → Check for updates** in Decaid. For a new installation, choose **Install skin → GitHub Release** and enter `icekale/decaid-trace-pro`. After upgrading, enable the home shortcut under **Settings → AI dial-in assistant**.
+
+If you saved dial-in data in the standalone skin, follow these steps.
+
+1. Disable **History → Auto-cleanup** in Trace Pro AI. Check that you have `v0.1.0-alpha.2` or [update to the final migration release](#install-and-try-it).
+2. In Trace Pro AI, choose **Settings → Display → Export dial-in data**. Save the JSON file or copy its contents. It includes drinkers, grinder profiles, next-shot plans and local shot notes.
+3. In Trace Pro, open **Settings → AI dial-in assistant → Backup and import**. Select the file or paste the JSON and choose **Preview import**. Check the counts and conflicts, then choose **Confirm import**. Existing values in Trace Pro take priority.
+4. Check your grinders, plans and notes before removing the standalone skin. To resume automatic cleanup, review the retention period and enable it in Trace Pro.
+
+## Standalone user guide
 
 Trace Pro AI puts your grinder settings and tasting notes beside your espresso curves. Before you grind, check what worked on a favorite shot and decide whether to change the setting. Preparation and review run locally. Online questions are optional. You operate the grinder and machine.
 
@@ -46,6 +58,8 @@ Open **Analysis center** to filter by profile, roast or batch. The dial-in panel
 
 ## Install and try it
 
+Use these instructions to recover standalone data. The `preview` branch retains the final migration release, `v0.1.0-alpha.2`.
+
 ### 1. Return to the Decaid dashboard
 
 Open the **Decaid app**. From the espresso screen on Android, swipe inward from either side or tap the system Back button. On iPhone or iPad, swipe right from the left edge. If you see the device scan during first setup, choose **Skip device setup** to pair later.
@@ -54,7 +68,7 @@ Scroll down to the grid and tap the palette icon labeled **Skins** to open **Web
 
 <img src="media/install-dashboard.png" width="625" alt="Decaid dashboard with the Skins palette icon at the left of the second row in this layout">
 
-### 2. Install through GitHub Branch (recommended)
+### 2. Install the migration release through GitHub Branch
 
 In **Web Interface**, tap the gear in the top right and choose **Install skin → GitHub Branch**. Decaid’s **GitHub Release** dialog looks up stable releases by default. For the preview, enter these values.
 
@@ -69,11 +83,10 @@ Change the default branch field from `main` to `preview` and tap **Install**. Af
 
 The independent skin ID `trace-pro-ai` allows Trace Pro AI and Trace Pro to be installed together. They share Decaid recipes, shot history, inventory and the per-shot deduction ledger. Each skin saves its own preferences and favorites.
 
-### Updates and switching from ZIP
+### Update an existing standalone installation
 
-- **GitHub installs** — Open **Skins → gear → Check for updates**. The `preview` branch follows the most recently published version, including prereleases. Development sources live on `trunk`.
-- **Switching an existing AI installation from ZIP** — First use **Settings → Display → Favorites and bookmarks → Back up to Decaid** in Trace Pro AI. Use **Export dial-in data** to save drinkers, grinders, plans and local notes separately. In **Active Skin**, tap the trash icon beside **Trace Pro AI · 调豆助手**, confirm **Remove**, then follow the GitHub Branch steps above.
-- **Offline installation** — Download [Decaid-Trace-Pro-AI.zip](https://github.com/icekale/decaid-trace-pro-ai/releases/download/v0.1.0-alpha.2/Decaid-Trace-Pro-AI.zip), keep it zipped and select **Install skin → ZIP file**. To update a local installation, download and install the new ZIP manually.
+- **GitHub Branch**　Use **Skins → gear → Check for updates** and verify that Trace Pro AI shows `v0.1.0-alpha.2`.
+- **ZIP file**　Download the migration ZIP, keep it compressed and choose **Install skin → ZIP file** on the original device. [Download Decaid-Trace-Pro-AI.zip](https://github.com/icekale/decaid-trace-pro-ai/releases/download/v0.1.0-alpha.2/Decaid-Trace-Pro-AI.zip)
 
 ### First use
 

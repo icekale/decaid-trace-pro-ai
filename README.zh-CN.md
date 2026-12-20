@@ -1,10 +1,22 @@
 # Trace Pro AI · 调豆助手
 
-[安装与首次使用](#安装与首次使用) · [English](README.md) · [v0.1.0-alpha.2 预发布说明](https://github.com/icekale/decaid-trace-pro-ai/releases/tag/v0.1.0-alpha.2)
+> [!IMPORTANT]
+> **独立版已停止维护。** 从 v0.104.0 起，AI 调豆随统一版 Trace Pro 一起发布。请到主仓库下载新版、查看更新或反馈问题。此仓库保留历史版本和数据迁移工具。
+>
+> **[前往 Trace Pro 主仓库](https://github.com/icekale/decaid-trace-pro)** · [中文使用说明](https://github.com/icekale/decaid-trace-pro/blob/trunk/README.zh-CN.md) · [English](README.md)
 
-**推荐通过 GitHub Branch 安装，后续可在 Decaid 中更新。** 打开 **Skins → 齿轮 → Install skin → GitHub Branch**，在 **Repository** 填 `icekale/decaid-trace-pro-ai`，**Branch** 填 `preview`。更新时点 **Skins → 齿轮 → Check for updates**。
+## 迁移到统一版
 
-**迁移到统一版**　更新至 v0.1.0-alpha.2，在 **设置 → 界面与读数 → 导出调豆数据** 保存文件或复制 JSON。先关闭独立版的自动清理，安装[统一版 Trace Pro](https://github.com/icekale/decaid-trace-pro/blob/trunk/README.zh-CN.md)，在 **设置 → AI 调豆助手 → 备份与导入** 核对后导入。可保留两个皮肤，直到确认迁移完成。
+如果你通过 GitHub 安装了普通版，在 Decaid 点 **Skins → 齿轮 → Check for updates** 即可升级。首次安装时选 **Install skin → GitHub Release**，仓库填 `icekale/decaid-trace-pro`。升级后可在 **设置 → AI 调豆助手** 打开首页入口。
+
+如果你在独立版保存了调豆资料，请按以下步骤迁移。
+
+1. 在独立版关闭 **历史 → 自动清理**。确认版本为 `v0.1.0-alpha.2`。较早版本请先[更新到最后的迁移版](#安装与首次使用)。
+2. 打开独立版 **设置 → 界面与读数 → 导出调豆数据**，保存 JSON 文件或复制内容。备份包含饮用者、磨豆机档案、下杯计划和逐杯补记。
+3. 在统一版打开 **设置 → AI 调豆助手 → 备份与导入**。选择文件，或粘贴 JSON 后点 **预览导入**。核对数量和冲突后点 **确认导入**。遇到冲突时，统一版会保留本机已有的数据。
+4. 核对磨豆机、计划和补记后，再决定是否移除独立版。需要自动清理时，在统一版重新核对保留范围并开启。
+
+## 独立版使用说明
 
 Trace Pro AI 把磨豆机刻度、转速和口感反馈放在萃取曲线旁。下一杯开始前，可以先看上次满意的那杯用了什么设置，再决定这次要不要调磨。准备和复盘在本机完成，在线问答按需开启。你负责操作磨豆机和咖啡机。
 
@@ -46,6 +58,8 @@ Trace Pro AI 把磨豆机刻度、转速和口感反馈放在萃取曲线旁。�
 
 ## 安装与首次使用
 
+以下步骤适用于取回独立版资料。独立版的 `preview` 分支保留最后的迁移版 `v0.1.0-alpha.2`。
+
 ### 1. 回到 Decaid 主界面
 
 打开 **Decaid 应用**。如果正在看萃取画面，安卓从屏幕左边缘或右边缘向内滑，或按系统返回键。iPhone 和 iPad 从左边缘向右滑。如果首次启动停在设备扫描页，可点 **Skip device setup**，稍后再配对。
@@ -54,7 +68,7 @@ Trace Pro AI 把磨豆机刻度、转速和口感反馈放在萃取曲线旁。�
 
 <img src="media/install-dashboard.png" width="625" alt="Decaid 主界面的菜单，这张图中 Skins 在第二行最左侧，图标是调色板">
 
-### 2. 通过 GitHub Branch 安装（推荐）
+### 2. 通过 GitHub Branch 安装迁移版
 
 点 **Web Interface** 右上角的齿轮，选 **Install skin → GitHub Branch**。Decaid 的 **GitHub Release** 入口默认查找正式版，预发布版使用下面的分支。
 
@@ -69,11 +83,10 @@ Trace Pro AI 把磨豆机刻度、转速和口感反馈放在萃取曲线旁。�
 
 Trace Pro AI 使用独立标识 `trace-pro-ai`，可以和 Trace Pro 同时安装。两款皮肤共用 Decaid 的配方、萃取历史、库存和逐杯扣减记录，各自保存偏好和收藏。
 
-### 更新和从 ZIP 切换
+### 更新已有的独立版
 
-- **已通过 GitHub 安装**　点 **Skins → 齿轮 → Check for updates**。`preview` 跟随最近发布的版本，包括预发布版。开发分支 `trunk` 存放源代码。
-- **已通过 ZIP 安装 AI 版**　切换来源前，在 AI 版 **设置 → 界面与读数 → 收藏与标记** 中点 **备份到 Decaid**。另点 **导出调豆数据** 保存饮用者、磨豆机、计划和补记。在 **Active Skin** 下拉列表中找到 **Trace Pro AI · 调豆助手**，点这一项旁的垃圾桶并确认 **Remove**，再按上面的 GitHub Branch 步骤安装。
-- **离线安装**　下载 [Decaid-Trace-Pro-AI.zip](https://github.com/icekale/decaid-trace-pro-ai/releases/download/v0.1.0-alpha.2/Decaid-Trace-Pro-AI.zip)，保留压缩格式，选择 **Install skin → ZIP file**。本地安装需手动下载新版 ZIP 更新。
+- **通过 GitHub Branch 安装**　点 **Skins → 齿轮 → Check for updates**，确认独立版已更新到 `v0.1.0-alpha.2`。
+- **通过 ZIP 安装**　下载迁移版 ZIP，保留压缩格式，通过 **Install skin → ZIP file** 在原设备上更新。[下载 Decaid-Trace-Pro-AI.zip](https://github.com/icekale/decaid-trace-pro-ai/releases/download/v0.1.0-alpha.2/Decaid-Trace-Pro-AI.zip)
 
 ### 首次使用
 
