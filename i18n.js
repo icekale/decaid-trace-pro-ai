@@ -53,6 +53,8 @@ const english = {
   "为常客添加饮用者，可单独对照口味。": "Give regular guests their own profiles to compare taste over time.",
   "库存由另一台设备或另一款皮肤管理。": "Another device or skin manages stock.",
   "改由本机扣库存？另一台设备或另一款皮肤将停止自动扣减。": "Switch stock deduction to this device? The other device or skin will stop deducting.",
+  "备份包含饮用者、磨豆机、下杯计划和本机补记。": "Includes drinkers, grinders, next-shot plans and local shot notes.",
+  "导出调豆数据": "Export dial-in data",
   "A 实线 · B 虚线": "A solid · B dashed",
   "AI 咖啡师": "AI barista",
   "浅烘焙": "Light roast",
